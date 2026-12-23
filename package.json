@@ -1,0 +1,15 @@
+{
+  "name": "pantrypilot-mern",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/web", "apps/api", "packages/shared"],
+  "scripts": {
+    "dev": "concurrently -n web,api -c green,cyan \"npm run dev -w @pantrypilot/web\" \"npm run dev -w @pantrypilot/api\"",
+    "build": "npm run build -w @pantrypilot/shared && npm run build -w @pantrypilot/web",
+    "test": "npm run test -w @pantrypilot/api",
+    "seed": "npm run seed -w @pantrypilot/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
