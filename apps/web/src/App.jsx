@@ -20,7 +20,7 @@ api.interceptors.request.use(config => {
 const qc = new QueryClient();
 
 function Brand({ compact=false }) {
-  return <div className={`brand ${compact?'compact':''}`}><span className="brand-mark"><Leaf size={compact?18:22}/></span><span><b>Pantry</b>Pilot</span></div>;
+  return <div className={`brand ${compact?'compact':''}`}><span className="brand-mark">🥕</span><span><b>Pantry</b>Pilot</span></div>;
 }
 function useAuth() {
   const [user,setUser] = useState(() => JSON.parse(localStorage.getItem('pantrypilot_user') || 'null'));
@@ -42,14 +42,49 @@ function Landing() {
   const { data } = useQuery({ queryKey:['landing-recipes'], queryFn:()=>api.get('/recipes').then(r=>r.data.data) });
   return <main>
     <section className="hero">
-      <div className="hero-copy"><p className="eyebrow">Plan better · Waste less</p><h1>Make the most of every <em>ingredient.</em></h1><p>Turn what is already in your kitchen into thoughtful meals, organized plans, and less food waste.</p>
-        <div className="hero-actions"><NavLink className="primary" to="/register">Create your kitchen <span>→</span></NavLink><NavLink className="text-link" to="/recipes">Explore recipes</NavLink></div>
+      <div className="hero-copy"><p className="eyebrow"><span>🍊</span> Plan better · Waste less</p><h1>Make the most of every <em>ingredient.</em></h1><p>Turn what is already in your kitchen into colorful meals, organized plans, and less food waste.</p>
+        <div className="hero-actions"><NavLink className="primary" to="/register">🍽 Create your kitchen <span>→</span></NavLink><NavLink className="text-link" to="/recipes">Explore recipes</NavLink></div>
+        <div className="hero-points"><span>🥬 Fresh tracking</span><span>🍋 Smart matches</span><span>🛒 Easy shopping</span></div>
       </div>
-      <div className="hero-visual"><div className="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Fresh vegetables and prepared dishes"/></div><div className="floating-card"><span className="floating-icon"><Leaf size={18}/></span><div><b>Waste saved this week</b><small>Start tracking today</small></div></div></div>
+      <div className="hero-visual">
+        <div className="hero-image"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Fresh vegetables and prepared dishes"/></div>
+        <div className="hero-tile tile-one"><span>🍅</span><b>Tomatoes</b><small>Ready to use</small></div>
+        <div className="hero-tile tile-two"><span>🥑</span><b>6 recipes</b><small>Match today</small></div>
+        <div className="floating-card"><span className="floating-icon">🧺</span><div><b>Kitchen organized</b><small>Start with your pantry</small></div></div>
+      </div>
     </section>
-    <section className="feature-strip"><article><span>01</span><h3>Know your pantry</h3><p>See quantities, locations, and approaching expiry dates at a glance.</p></article><article><span>02</span><h3>Cook with what you have</h3><p>Get transparent recipe matches based on your real ingredients.</p></article><article><span>03</span><h3>Plan with intention</h3><p>Build a weekly menu and generate one practical shopping list.</p></article></section>
-    <section className="section"><div className="section-heading"><div><p className="eyebrow">From the kitchen</p><h2>Recipes for real life</h2></div><NavLink className="text-link" to="/recipes">View all recipes →</NavLink></div>
-      <div className="recipe-grid">{(data||[]).slice(0,3).map((r,i)=><article className="recipe-card" key={r._id}><div className="recipe-image"><img src={r.image} alt={r.title}/><span>{r.mealCategory}</span></div><div className="recipe-body"><p>{r.cuisine} · {r.difficulty}</p><h3>{r.title}</h3><div><span>{r.preparationTime+r.cookingTime} min</span><NavLink to={`/recipes/${r._id}`}>View recipe</NavLink></div></div></article>)}</div>
+    <section className="feature-strip">
+      <article><span className="feature-number">01 🍅</span><h3>Know your pantry</h3><p>See quantities, locations, and recorded expiry dates at a glance.</p></article>
+      <article><span className="feature-number">02 🥗</span><h3>Cook with what you have</h3><p>Get transparent recipe matches based on ingredients already in your kitchen.</p></article>
+      <article><span className="feature-number">03 🛒</span><h3>Plan with intention</h3><p>Build a weekly menu and generate one practical shopping list.</p></article>
+    </section>
+    <section className="ingredient-ribbon" aria-label="Popular ingredients">
+      <span>🍓</span><span>🥕</span><span>🍋</span><span>🥦</span><span>🍅</span><span>🥑</span><span>🌽</span><span>🍇</span><span>🧀</span>
+    </section>
+    <section className="section">
+      <div className="section-heading"><div><p className="eyebrow">Fresh from the kitchen</p><h2>Recipes for real life</h2></div><NavLink className="text-link" to="/recipes">View all recipes →</NavLink></div>
+      <div className="recipe-grid">{(data||[]).slice(0,6).map((r,i)=><article className="recipe-card" key={r._id}><div className="recipe-image"><img src={r.image} alt={r.title}/><span>{['🍲','🥗','🍛','🥘','🍝','🥞'][i%6]} {r.mealCategory}</span></div><div className="recipe-body"><p>{r.cuisine} · {r.difficulty}</p><h3>{r.title}</h3><div><span>⏱ {r.preparationTime+r.cookingTime} min</span><NavLink to={`/recipes/${r._id}`}>View recipe</NavLink></div></div></article>)}</div>
+    </section>
+    <section className="food-story">
+      <div className="food-story-image"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1100&q=85" alt="Colorful fresh ingredients on a kitchen table"/></div>
+      <div className="food-story-copy"><p className="eyebrow">A calmer kitchen</p><h2>One small plan can make every meal feel easier.</h2><p>Track the ingredients you own, notice what needs attention, and turn tomorrow's groceries into today's thoughtful menu.</p><div className="story-checks"><span>✓ No duplicate pantry entries</span><span>✓ Clear expiry-date indicators</span><span>✓ Shopping lists from real recipes</span></div><NavLink className="primary" to="/register">Start planning <span>→</span></NavLink></div>
+    </section>
+    <section className="how-section">
+      <div className="section-heading"><div><p className="eyebrow">How it works</p><h2>From fridge to table</h2></div></div>
+      <div className="how-grid">
+        <article><span>🥬</span><b>1. Add groceries</b><p>Build a digital pantry with quantities and dates.</p></article>
+        <article><span>🍳</span><b>2. Discover meals</b><p>Find recipes matched to what you have available.</p></article>
+        <article><span>📅</span><b>3. Plan the week</b><p>Arrange breakfast, lunch, dinner, and snacks.</p></article>
+        <article><span>🧺</span><b>4. Shop smart</b><p>Generate only the ingredients that are missing.</p></article>
+      </div>
+    </section>
+    <section className="faq-section">
+      <div><p className="eyebrow">Good to know</p><h2>Kitchen questions,<br/>answered simply.</h2></div>
+      <div className="faq-list">
+        <details open><summary>Does PantryPilot tell me if food is safe?</summary><p>No. It organizes recorded expiry and best-before dates. Always check food condition before use.</p></details>
+        <details><summary>Can I share with my household?</summary><p>Yes. Create a household, invite members, and share authorized kitchen information.</p></details>
+        <details><summary>How are recipe matches calculated?</summary><p>Matches compare your available pantry ingredients and quantities with recipe requirements.</p></details>
+      </div>
     </section>
   </main>;
 }
